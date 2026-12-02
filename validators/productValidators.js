@@ -33,6 +33,9 @@ const createProductSchema = Joi.object({
     color: Joi.string().allow(''),
     material: Joi.string().allow(''),
     occasion: Joi.string().allow(''),
+    attributes: Joi.object({
+        occasion: Joi.string().allow('', null),
+    }).unknown(true).allow(null),
     
     images: Joi.array().items(Joi.string()).allow(null),
 });
@@ -68,6 +71,9 @@ const updateProductSchema = Joi.object({
     color: Joi.string().allow(''),
     material: Joi.string().allow(''),
     occasion: Joi.string().allow(''),
+    attributes: Joi.object({
+        occasion: Joi.string().allow('', null),
+    }).unknown(true).allow(null),
     
     images: Joi.array().items(Joi.string()).allow(null),
 });
